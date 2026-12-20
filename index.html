@@ -1,7 +1,7 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LIFT LAB PRO</title><style>[hidden]{display:none!important} body.locked #view,body.locked #nav,body.locked #member{display:none}
 *{box-sizing:border-box}body{margin:0;background:#101310;color:#f5f7f4;font:15px system-ui,sans-serif}main{max-width:760px;margin:auto;padding:20px 16px 100px}header{display:flex;justify-content:space-between;align-items:center}h1{font-size:26px;letter-spacing:-1px;margin:0}small,.muted{color:#a4ada2}b.accent,h1 span{color:#c5fa58}h2{font-size:20px}section,.panel{background:#1b211c;border:1px solid #303a30;border-radius:18px;padding:16px;margin:12px 0}button,input,select{font:inherit;border:1px solid #435043;border-radius:10px;padding:12px;background:#252d26;color:white;min-width:0}button{cursor:pointer}button.primary{background:#c5fa58;color:#142009;font-weight:800;border:0}input,select{width:100%}label{display:block;color:#b8c2b6;font-size:12px;margin:8px 0 4px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#252d26;padding:12px;border-radius:12px}.metric b{display:block;font-size:23px;color:#c5fa58}.wide{width:100%;margin-top:10px}nav{position:fixed;bottom:0;left:0;right:0;background:#181e19;border-top:1px solid #394339;display:flex;justify-content:center;padding:8px 4px max(8px,env(safe-area-inset-bottom));gap:4px}nav button{border:0;background:none;font-size:12px;max-width:145px;flex:1;padding:10px 3px}nav button.active{color:#c5fa58;background:#303b26}.item{padding:12px 0;border-bottom:1px solid #344034}.item:last-child{border:0}.danger{color:#ffb3a9}svg{width:100%;height:auto}p{line-height:1.65} .tag{font-size:11px;color:#c5fa58} 
 body.locked #memberLabel,body.locked #undoBar{display:none!important} :root{color-scheme:dark} body{font-size:16px} main{padding: max(18px,env(safe-area-inset-top)) 14px calc(108px + env(safe-area-inset-bottom));} header{gap:8px;flex-wrap:wrap} header .tag{font-size:11px} h2{margin:12px 0} h3{line-height:1.45} button,input,select{min-height:44px;font-size:16px} button{touch-action:manipulation} button:disabled{opacity:.45;cursor:not-allowed} button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c5fa58;outline-offset:2px} a{color:#c5fa58} nav{z-index:20;gap:3px;box-shadow:0 -8px 28px #0005} nav button{font-size:12px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px} .navIcon{font-size:23px;line-height:1} nav button.active{border-radius:12px} .welcome{padding:20px 14px;background:linear-gradient(135deg,#283822,#1b211c);border:1px solid #425438;border-radius:18px;margin:16px 0} .welcome h2{font-size:24px} .quickGrid,.moreGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px} .quickGrid button,.moreGrid button{font-size:14px;min-height:52px} dialog{background:#1b211c;color:#f5f7f4;border:1px solid #435043;border-radius:20px;padding:16px;width:min(94vw,520px);max-height:80dvh;overflow:auto} dialog::backdrop{background:#0009} #undoBar{padding:10px;border:1px solid #435043;border-radius:12px;margin:10px 0} #undoBar button{font-size:13px} #cloudbar{padding:12px} #logout{font-size:13px;margin-left:8px} .metric{min-width:0;padding:10px} .metric b{font-size:clamp(16px,4.5vw,23px);overflow-wrap:anywhere} .row>*{min-width:0} .item{overflow-wrap:anywhere} @media(max-width:380px){main{padding-left:10px;padding-right:10px} section,.panel{padding:12px} .row{flex-wrap:wrap} .row>*{flex-basis:100px} .grid{gap:5px}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style><body class="locked"><main><header><div><small>ABIKO / TRAINING LOG</small><h1>LIFT LAB <span>PRO</span></h1></div><span class="tag">V28.0 RECOVERY STUDIO</span></header><section id="cloudbar"><small id="cloudstatus" role="status" aria-live="polite">接続準備中</small><div id="authbox"><label>メールアドレス</label><input id="email" type="email" autocomplete="email"><label>パスワード（6文字以上）</label><input id="password" type="password" autocomplete="current-password"><div class="row"><button id="login">ログイン</button><button id="signup">新規登録</button></div><button id="reset" class="wide">パスワード再設定</button></div><button id="logout" hidden>ログアウト</button></section><label id="memberLabel">記録するメンバー</label><select id="member"></select><div id="undoBar" hidden role="status">記録を削除しました <button onclick="undoDelete()">元に戻す</button><button onclick="this.parentElement.hidden=true">閉じる</button></div><div id="view"></div></main><nav id="nav" aria-label="メインナビゲーション"></nav><dialog id="moreDialog"><div class="row"><h2>その他の機能</h2><button onclick="closeMore()">閉じる</button></div><div class="moreGrid"><button onclick="go('個人プラン')">個人別メニュー</button><button onclick="go('科学')">トレーニング科学</button><button onclick="go('種目')">種目・フォーム解説</button><button onclick="go('計算')">プレート計算</button><button onclick="go('体調')">体調・カレンダー</button><button onclick="go('回復')">リカバリー分析</button><button onclick="go('栄養')">栄養・コンビニガイド</button><button onclick="go('グループ')">合トレ・ランキング・設定</button></div></dialog><script>
+</style><body class="locked"><main><header><div><small>ABIKO / TRAINING LOG</small><h1>LIFT LAB <span>PRO</span></h1></div><span class="tag">V29.0 RECOVERY STUDIO</span></header><section id="cloudbar"><small id="cloudstatus" role="status" aria-live="polite">接続準備中</small><div id="authbox"><label>メールアドレス</label><input id="email" type="email" autocomplete="email"><label>パスワード（6文字以上）</label><input id="password" type="password" autocomplete="current-password"><div class="row"><button id="login">ログイン</button><button id="signup">新規登録</button></div><button id="reset" class="wide">パスワード再設定</button></div><button id="logout" hidden>ログアウト</button></section><label id="memberLabel">記録するメンバー</label><select id="member"></select><div id="undoBar" hidden role="status">記録を削除しました <button onclick="undoDelete()">元に戻す</button><button onclick="this.parentElement.hidden=true">閉じる</button></div><div id="view"></div></main><nav id="nav" aria-label="メインナビゲーション"></nav><dialog id="moreDialog"><div class="row"><h2>その他の機能</h2><button onclick="closeMore()">閉じる</button></div><div class="moreGrid"><button onclick="go('個人プラン')">個人別メニュー</button><button onclick="go('科学')">トレーニング科学</button><button onclick="go('種目')">種目・フォーム解説</button><button onclick="go('計算')">プレート計算</button><button onclick="go('体調')">体調・カレンダー</button><button onclick="go('回復')">リカバリー分析</button><button onclick="go('栄養')">栄養・コンビニガイド</button><button onclick="go('グループ')">合トレ・ランキング・設定</button></div></dialog><script>
 function toggleMore(){const d=document.getElementById("moreDialog");if(d.open)d.close();else d.showModal()}function closeMore(){const d=document.getElementById("moreDialog");if(d.open)d.close()}
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const groups={ 'BIG3':'ベンチプレス,デッドリフト,スクワット','胸':'チェストプレス,ペックフライ,インクラインベンチプレス,ダンベルプレス,インクラインダンベルプレス,ケーブルフライ,腕立て伏せ,ディップス','背中':'ラットプルダウン,シーテッドロー,懸垂,アシストチンニング,ワンハンドロー,バーベルロー,バックエクステンション,フェイスプル,ストレートアームプルダウン','脚':'レッグプレス,レッグカール,レッグエクステンション,アブダクター,アダクター,ブルガリアンスクワット,ランジ,ルーマニアンデッドリフト,片脚RDL,カーフレイズ,ヒップスラスト,ゴブレットスクワット,フロントスクワット,スミススクワット,ステップアップ','肩・腕':'ショルダープレス,サイドレイズ,リアレイズ,フロントレイズ,アームカール,ハンマーカール,プリチャーカール,トライセプスプレスダウン,オーバーヘッドエクステンション,アシストディップス','パワー':'ジャンプスクワット,ハングクリーン,パワークリーン,プッシュプレス,ダンベルスナッチ,ケトルベルスイング,ハイプル','プライオメトリクス':'ボックスジャンプ,デプスジャンプ,連続ジャンプ,ラテラルバウンド,バウンディング,立ち幅跳び,垂直跳び,片脚ホップ,ポゴジャンプ','体幹':'プランク,サイドプランク,デッドバグ,アブローラー,アブドミナル,ロータリートーソー,パロフプレス,ケーブルウッドチョップ,バードドッグ','柔軟性':'ハムストリングストレッチ,大腿四頭筋ストレッチ,股関節屈筋ストレッチ,胸椎回旋,肩ストレッチ,足関節モビリティ,内転筋ストレッチ,臀部ストレッチ','有酸素':'ランニング,バイク,クロストレーナー,ウォーキング'};
@@ -48,7 +48,7 @@ function v18Kind(n){return /チェストプレス/.test(n)?'chest':/シーテッ
 function v18Draw(k,el){let t=(1-Math.cos(v10Time))/2,c='#dce5df',r=v10Highlight?'#fb927d':c,a=[];const L=(p,q,col=c,w=12)=>a.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`);let H=[145,140],S=[145,85],K=[185,145],F=[185,220],K2=[110,145],F2=[110,220],E=[170,115],W=[205,115],E2=null,W2=null,anchor=null;let seat=true;if(k==='chest'){E=[170+25*t,95];W=[190+55*t,95];L([130,75],[130,150],'#64748b',9);L([245,95],[245,220],'#64748b',5);anchor=[245,95]}if(k==='row'||k==='erg'){H=[145-25*t,145];S=[H[0]-10*t,90];K=[195-10*t,145+30*t];F=[240,215];E=[S[0]+30-35*t,115];W=[220-65*t,115];anchor=[260,115];L([65,157],[250,157],'#64748b',5)}if(k==='abduct'||k==='adduct'){let z=k==='abduct'?t:1-t;K=[165+45*z,175];K2=[125-45*z,175];F=[K[0],220];F2=[K2[0],220];E=[175,115];W=[175,145];L([K[0]+10,K[1]-8],[K[0]+10,K[1]+8],'#64748b',9);L([K2[0]-10,K2[1]-8],[K2[0]-10,K2[1]+8],'#64748b',9)}if(['external','internal','face'].includes(k)){seat=false;K=[145,185];F=[145,225];K2=[130,185];F2=[130,225];E=[170,120];W=[170+45*(k==='internal'?1-t:t),120-15*t];anchor=[275,120];if(k==='face'){E=[180-25*t,85];W=[240-80*t,85];anchor=[275,85]}}if(k==='elliptical'||k==='stairs'){seat=false;let z=Math.sin(v10Time);K=[170+15*z,175-15*z];F=[180+25*z,220-18*z];K2=[125-15*z,175+15*z];F2=[120-25*z,220+18*z];E=[180,110];W=[205+15*z,80];E2=[125,115];W2=[180-15*z,85];L([75,230],[260,230],'#64748b',7);L([F[0]-15,F[1]+7],[F[0]+15,F[1]+7],'#64748b',7);L([F2[0]-15,F2[1]+7],[F2[0]+15,F2[1]+7],'#64748b',7)}if(seat){L([H[0]-25,H[1]+12],[H[0]+25,H[1]+12],'#64748b',9);L([H[0],H[1]+15],[H[0],225],'#64748b',6)}if(anchor)L(anchor,W,'#94a3b8',3);L(H,K2,c,15);L(K2,F2,c,11);L(H,K,['abduct','adduct','erg','stairs','elliptical'].includes(k)?r:c,18);L(K,F,c,12);L(H,S,c,24);L(S,E,r,14);L(E,W,r,10);if(E2){L(S,E2);L(E2,W2)}a.push(`<circle cx="${S[0]}" cy="${S[1]-23}" r="14" fill="${c}"/>`);el.innerHTML=`<svg viewBox="0 0 320 250" role="img" aria-label="動作模式図"><rect width="320" height="250" rx="12" fill="#101310"/><path d="M20 230H300" stroke="#64748b"/>${a.join('')}</svg><small>器具・動作の概略。視点固定・NG比較未登録。</small>`;if($('v10Seek'))$('v10Seek').value=v10Time/(Math.PI*2)*100}
 
 let v19Status='all',v19Query='';
-function v19Info(n){if(v6Data[n]&&!v15Kind(n))return {kind:'個別登録',model:v6Data[n][0],ng:true};let k=v18Kind(n)||v17Kind(n)||v16Kind(n)||v15Kind(n);if(k)return {kind:'動作系統別',model:k,ng:false};k=v10Kind(n);return k?{kind:'共通モデル',model:k,ng:!!v12Errors[k]}:{kind:'未登録',model:'—',ng:false}}
+function v19Info(n){if(v6Data[n]&&!v15Kind(n))return {kind:'個別登録',model:v6Data[n][0],ng:true};let k=v18Kind(n)||v17Kind(n)||v16Kind(n)||v15Kind(n);if(k)return {kind:'動作系統別',model:k,ng:false};k=v10Kind(n);if(k)return {kind:'共通モデル',model:k,ng:!!v12Errors[k]};k=v29Kind(n);return k?{kind:'動作系統別',model:k,ng:false}:{kind:'未登録',model:'—',ng:false}}
 function v19UI(){let a=all().map(x=>({...x,...v19Info(x.n)}));let kinds=['個別登録','動作系統別','共通モデル','未登録'];return `<h2>アニメーション品質管理</h2><button onclick="go('種目')">種目一覧へ</button><section><h3>登録状況：${a.length}種目</h3><div class="grid">${kinds.map(k=>`<div class="metric"><small>${k}</small><b>${a.filter(x=>x.kind===k).length}</b></div>`).join('')}</div><p>NG比較登録：${a.filter(x=>x.ng).length} / ${a.length}</p><small>登録状況はコード上の紐付けを集計。動作の正確性や実機検証を保証するものではありません。</small></section><section><label>登録区分</label><select onchange="v19Status=this.value;v19List()">${[['all','すべて'],...kinds.map(k=>[k,k]),['noNG','NG比較未登録']].map(([v,l])=>`<option value="${v}" ${v19Status===v?'selected':''}>${l}</option>`).join('')}</select><label>種目・カテゴリー検索</label><input value="${esc(v19Query)}" oninput="v19Query=this.value;v19List()" placeholder="種目名・カテゴリー"><div id="v19List"></div></section>`}
 function v19List(){let el=$('v19List');if(!el)return;let a=all().map(x=>({...x,...v19Info(x.n)})).filter(x=>(v19Status==='all'||v19Status==='noNG'&&!x.ng||x.kind===v19Status)&&(x.n+' '+x.g).includes(v19Query));el.innerHTML=`<p>${a.length}件</p>`+a.map(x=>`<div class="item"><small>${esc(x.g)} ／ ${x.kind}</small><div class="row"><b>${esc(x.n)}</b><button data-name="${esc(x.n)}" onclick="v6Open(this.dataset.name)">確認</button></div><small>モデル：${esc(x.model)} ／ NG比較：${x.ng?'登録あり':'未登録'}</small></div>`).join('')}
 
@@ -114,7 +114,7 @@ function v25Init(){v25Load();let m=new Map(),cut=new Date();cut.setHours(0,0,0,0
 
 function v24Panel(n){let k=v10Kind(n);if(v18Kind(n)||v17Kind(n)||v16Kind(n)||v15Kind(n))return '';let d=v24Data[k];if(!d)return '';let names=x=>x.split(' ').filter(Boolean).map(k=>v24Names[k]).join('・')||'個別解説なし';return `<section><h3>機能解剖学 · 筋肉マップ</h3><small>動作系統別の概略。色は筋活動の測定値ではありません。</small><div style="display:grid;grid-template-columns:1fr 1fr;text-align:center"><div>正面<br>${v24Map(d,false)}</div><div>背面<br>${v24Map(d,true)}</div></div><p style="color:#ef806d">● 主働筋：${names(d[0])}</p><p style="color:#f4c45e">● 補助筋：${names(d[1])}</p><p style="color:#60a5fa">● 安定化：${names(d[2])}</p><p><b>関節動作：</b>${d[3]}</p>${d[4]?`<p><b>コンセントリック（短縮性）：</b>${d[4]}<br><b>エキセントリック（伸張性）：</b>${d[5]}</p>`:'<p><b>アイソメトリック（等尺性）：</b>姿勢を保つ</p>'}<small>主な筋の一般的な働き。負荷・姿勢・種目の変形で変わります。痛みがある場合は中止してください。</small></section>`}
 
-function v10Panel(n){let k=v18Kind(n)?'machine':v17Kind(n)?'core':v16Kind(n)?'jump':v10Kind(n)|| (v15Kind(n)?'squat':null);if(!k)return '<section><h3>動作アニメーション</h3><p>この種目の専用アニメーションは未登録です。上のフォーム解説をご確認ください。</p></section>';return v24Panel(n)+v22Coach(n)+`<section><h3>動作アニメーション · ${v18Kind(n)||v17Kind(n)||v16Kind(n)||v15Kind(n)?'動作系統別モデル':'共通モデル'}</h3><small>同系統の種目で共通の模式図を使用（V11・26系統）。器具表示と一部の片腕動作を追加。V15では片脚6系統の専用模式図を追加。V16ではジャンプ・投球、V17では体幹・柔軟性10系統を追加。V18では器具・有酸素10系統を追加。専用モデルではNG比較未登録。</small><p><b>器具：</b>${v14Gear(n)} ／ ${v14Single(n)?'片側種目':'通常種目'}</p>${(v15Kind(n)||v14Single(n)&&['curl','raise','press','shrug'].includes(k))?`<label>正面モデルの動作側（画面基準）</label><select onchange="v14Side=+this.value;v10Draw()"><option value="1" ${v14Side===1?'selected':''}>画面右</option><option value="-1" ${v14Side===-1?'selected':''}>画面左</option></select>`:''}<label><input type="checkbox" style="width:auto;min-height:0" ${v14Trail?'checked':''} onchange="v14Trail=this.checked;v10Draw()"> 手元の位置ガイド（側面）</label><label>視点</label><select onchange="v13View=this.value;v10Draw()"><option value="side" ${v13View==='side'?'selected':''}>側面</option><option value="front" ${v13View==='front'?'selected':''} ${!v13FrontKinds.includes(k)&&!v15Kind(n)?'disabled':''}>正面（対応種目のみ）</option></select><small>正面は対応種目のみ。NG比較は側面で確認してください。</small><label>表示モード</label><select onchange="v12Mode=this.value;v10Draw()"><option value="compare" ${(!v19Info(n).ng)?'disabled':''} ${v12Mode==='compare'?'selected':''}>正しい動作・NG比較</option><option value="good" ${v12Mode==='good'?'selected':''}>基本動作のみ</option><option value="bad" ${(!v19Info(n).ng)?'disabled':''} ${v12Mode==='bad'?'selected':''}>NGのみ</option></select><div class="row"><label><input type="checkbox" style="width:auto;min-height:0" ${v21Detail?'checked':''} onchange="v21Detail=this.checked;v10Draw()"> 人体の陰影</label><label><input type="checkbox" style="width:auto;min-height:0" ${v21Joints?'checked':''} onchange="v21Joints=this.checked;v10Draw()"> 関節マーカー</label></div><small>人体表示設定は基本側面モデルに適用します。</small>${v23Big(n)?`<div class="row"><label><input type="checkbox" style="width:auto" ${v23Angles?'checked':''} onchange="v23Angles=this.checked;v10Draw()"> 図上角度</label><label><input type="checkbox" style="width:auto" ${v23Path?'checked':''} onchange="v23Path=this.checked;v10Draw()"> バー軌道</label></div>`:''}<div id="v10Canvas"></div><small>橙色：主動作部位の目安（筋活動の測定ではありません）</small><div class="row"><button onclick="v10Play=false;v10Time=0;v10Draw();v11Sync()">開始</button><button onclick="v10Play=false;v10Time=Math.PI;v10Draw();v11Sync()">折り返し</button></div><label><input type="checkbox" style="width:auto;min-height:0" ${v10Highlight?'checked':''} onchange="v10Highlight=this.checked;v10Draw()"> 主動作部位を強調</label><div class="row"><button id="v11PlayButton" onclick="v10Play=!v10Play;this.textContent=v10Play?'一時停止':'再生'">${v10Play?'一時停止':'再生'}</button><button onclick="v10Play=false;v10Time=0;v10Draw();v11Sync()">最初から</button></div><label>再生速度</label><select onchange="v10Speed=+this.value"><option value="0.5">0.5倍</option><option value="1" selected>1倍</option><option value="1.5">1.5倍</option></select><label>動作位置</label><input id="v10Seek" type="range" min="0" max="100" value="0" oninput="v10Play=false;v10Time=+this.value/100*Math.PI*2;v10Draw();v11Sync()"><small>動作の概略図です。関節角度・筋活動の測定値ではありません。</small></section>`}
+function v10Panel(n){let k=v18Kind(n)?'machine':v17Kind(n)?'core':v16Kind(n)?'jump':v10Kind(n)||(v15Kind(n)?'squat':null)||(v29Kind(n)?'v29':null);if(!k)return '<section><h3>動作アニメーション</h3><p>この種目の専用アニメーションは未登録です。上のフォーム解説をご確認ください。</p></section>';return v24Panel(n)+v22Coach(n)+`<section><h3>動作アニメーション · ${v18Kind(n)||v17Kind(n)||v16Kind(n)||v15Kind(n)||(!v10Kind(n)&&v29Kind(n))?'動作系統別モデル':'共通モデル'}</h3><small>同系統の種目で共通の模式図を使用（V11・26系統）。器具表示と一部の片腕動作を追加。V15では片脚6系統の専用模式図を追加。V16ではジャンプ・投球、V17では体幹・柔軟性10系統を追加。V18では器具・有酸素10系統を追加。V29では未登録だった種目向けに58系統を追加し、全種目にアニメーションを登録。専用モデルではNG比較未登録。</small><p><b>器具：</b>${v14Gear(n)} ／ ${v14Single(n)?'片側種目':'通常種目'}</p>${(v15Kind(n)||v14Single(n)&&['curl','raise','press','shrug'].includes(k))?`<label>正面モデルの動作側（画面基準）</label><select onchange="v14Side=+this.value;v10Draw()"><option value="1" ${v14Side===1?'selected':''}>画面右</option><option value="-1" ${v14Side===-1?'selected':''}>画面左</option></select>`:''}<label><input type="checkbox" style="width:auto;min-height:0" ${v14Trail?'checked':''} onchange="v14Trail=this.checked;v10Draw()"> 手元の位置ガイド（側面）</label><label>視点</label><select onchange="v13View=this.value;v10Draw()"><option value="side" ${v13View==='side'?'selected':''}>側面</option><option value="front" ${v13View==='front'?'selected':''} ${!v13FrontKinds.includes(k)&&!v15Kind(n)?'disabled':''}>正面（対応種目のみ）</option></select><small>正面は対応種目のみ。NG比較は側面で確認してください。</small><label>表示モード</label><select onchange="v12Mode=this.value;v10Draw()"><option value="compare" ${(!v19Info(n).ng)?'disabled':''} ${v12Mode==='compare'?'selected':''}>正しい動作・NG比較</option><option value="good" ${v12Mode==='good'?'selected':''}>基本動作のみ</option><option value="bad" ${(!v19Info(n).ng)?'disabled':''} ${v12Mode==='bad'?'selected':''}>NGのみ</option></select><div class="row"><label><input type="checkbox" style="width:auto;min-height:0" ${v21Detail?'checked':''} onchange="v21Detail=this.checked;v10Draw()"> 人体の陰影</label><label><input type="checkbox" style="width:auto;min-height:0" ${v21Joints?'checked':''} onchange="v21Joints=this.checked;v10Draw()"> 関節マーカー</label></div><small>人体表示設定は基本側面モデルに適用します。</small>${v23Big(n)?`<div class="row"><label><input type="checkbox" style="width:auto" ${v23Angles?'checked':''} onchange="v23Angles=this.checked;v10Draw()"> 図上角度</label><label><input type="checkbox" style="width:auto" ${v23Path?'checked':''} onchange="v23Path=this.checked;v10Draw()"> バー軌道</label></div>`:''}<div id="v10Canvas"></div><small>橙色：主動作部位の目安（筋活動の測定ではありません）</small><div class="row"><button onclick="v10Play=false;v10Time=0;v10Draw();v11Sync()">開始</button><button onclick="v10Play=false;v10Time=Math.PI;v10Draw();v11Sync()">折り返し</button></div><label><input type="checkbox" style="width:auto;min-height:0" ${v10Highlight?'checked':''} onchange="v10Highlight=this.checked;v10Draw()"> 主動作部位を強調</label><div class="row"><button id="v11PlayButton" onclick="v10Play=!v10Play;this.textContent=v10Play?'一時停止':'再生'">${v10Play?'一時停止':'再生'}</button><button onclick="v10Play=false;v10Time=0;v10Draw();v11Sync()">最初から</button></div><label>再生速度</label><select onchange="v10Speed=+this.value"><option value="0.5">0.5倍</option><option value="1" selected>1倍</option><option value="1.5">1.5倍</option></select><label>動作位置</label><input id="v10Seek" type="range" min="0" max="100" value="0" oninput="v10Play=false;v10Time=+this.value/100*Math.PI*2;v10Draw();v11Sync()"><small>動作の概略図です。関節角度・筋活動の測定値ではありません。</small></section>`}
 function v11Sync(){let b=$('v11PlayButton');if(b)b.textContent=v10Play?'一時停止':'再生'}
 function v15Kind(n){return /ブルガリアン/.test(n)?'bulgarian':/サイドランジ/.test(n)?'lateral':/片脚RDL|片脚.*デッドリフト/.test(n)?'rdl':/片脚.*スクワット|ピストル/.test(n)?'pistol':/片脚カーフレイズ/.test(n)?'calf':/片脚グルートブリッジ/.test(n)?'bridge':null}
 function v15Draw(k,el){let t=(1-Math.cos(v10Time))/2,front=k==='lateral'||v13View==='front',skin='#dce5df',red=v10Highlight?'#fb927d':skin;let a=[];const L=(p,q,c=skin,w=12)=>a.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`);let H=[155,135],S=[155,80],K=[155,180],F=[155,225],K2=[125,180],F2=[115,210],E=[155,113],W=[155,145];if(k==='bulgarian'){H=[150,135+35*t];S=[160,80+35*t];K=[180+15*t,180+8*t];F=[190,225];K2=[105,175+25*t];F2=[75,185];L([45,191],[95,191],'#8493a3',8);L([55,195],[55,229],'#8493a3',5)}if(k==='rdl'){let q=t*1.35;H=[150-10*t,135];S=[H[0]+55*Math.sin(q),H[1]-55*Math.cos(q)];K=[155,180];K2=[H[0]-45*Math.sin(q),H[1]+45*Math.cos(q)];F2=[H[0]-90*Math.sin(q),H[1]+90*Math.cos(q)-8];E=[S[0],S[1]+30];W=[S[0],S[1]+60]}if(k==='pistol'){H=[155-35*t,135+48*t];S=[H[0]+25*t,H[1]-55];K=[155+30*t,180+10*t];K2=[H[0]+42*Math.sin(t*1.5),H[1]+42*Math.cos(t*1.5)];F2=[H[0]+84*Math.sin(t*1.5),H[1]+84*Math.cos(t*1.5)-10];E=[S[0]+30,S[1]+10];W=[S[0]+60,S[1]+10]}if(k==='lateral'){H=[160+38*t,135+30*t];S=[H[0],H[1]-55];K=[205+10*t,180+10*t];F=[230,225];K2=[110+15*t,180+5*t];F2=[90,225];E=[S[0]-25,S[1]+25];W=[S[0],S[1]+40]}if(k==='calf'){let y=14*t;H=[155,135-y];S=[155,80-y];K=[155,180-y];F=[155,225-y];K2=[120,170-y];F2=[115,205-y];L(F,[174,225],skin,8)}if(k==='bridge'){H=[130,205-45*t];S=[205,205];K=[78,165];F=[50,225];K2=[85,145-35*t];F2=[45,100-35*t];E=[230,218];W=[260,218]}if(['bulgarian','calf'].includes(k)){E=[S[0],S[1]+32];W=[S[0],S[1]+64]}if(front&&k!=='lateral'&&k!=='bridge'){H[0]=160;S[0]=160;K[0]=175;F[0]=175;K2[0]=140;F2[0]=135;E[0]=185;W[0]=185;}L(H,K2,'#81918b',13);L(K2,F2,'#81918b',10);L(H,K,red,19);L(K,F,k==='calf'?red:skin,13);L(H,S,skin,24);L(S,E);L(E,W);a.push(v14Weight(W,v14Gear(exercise),front));let N=k==='bridge'?[232,205]:[S[0],S[1]-23];a.push(`<circle cx="${N[0]}" cy="${N[1]}" r="14" fill="${skin}"/>`);let mirror=v14Side===-1?'translate(320 0) scale(-1 1)':'';el.innerHTML=`<svg viewBox="0 0 320 250" role="img" aria-label="片脚動作の模式図"><rect width="320" height="250" rx="12" fill="#101310"/><path d="M20 229H300" stroke="#64748b"/><g transform="${mirror}">${a.join('')}</g><text x="12" y="19" fill="#c5fa58" font-size="13">${front?'正面':'側面'}・片脚動作（概略）</text></svg><small>赤：支持脚の主動作部位の概略。NG比較はこの専用モデルでは未登録。</small>`;if($('v10Seek'))$('v10Seek').value=v10Time/(Math.PI*2)*100}
@@ -152,7 +152,241 @@ function v23Pose(n,t,bad=false){
 function v23Angle(a,b,c){let u=[a[0]-b[0],a[1]-b[1]],v=[c[0]-b[0],c[1]-b[1]];return Math.round(Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1])/(Math.hypot(...u)*Math.hypot(...v)||1))))*180/Math.PI)}
 function v23Draw(n,el){let t=(1-Math.cos(v10Time))/2,bench=n==='ベンチプレス',dead=n==='デッドリフト';let panel=(bad)=>{let {H,S,N,K,F,E,W}=v23Pose(n,t,bad),a=[];if(bench)a.push('<path d="M65 174H218 M80 174V229 M205 174V229" stroke="#8493a3" stroke-width="8" fill="none"/>');if(v23Path){let pts=Array.from({length:21},(_,i)=>v23Pose(n,i/20,bad).W.join(',')).join(' ');a.push(`<polyline points="${pts}" fill="none" stroke="#a3e635" stroke-width="2" stroke-dasharray="4 3"/>`)}v21Body(a,H,S,N,K,F,E,W,null,null,bench?'arm':'leg',v10Highlight?'#fb927d':'#dce5df');a.push(`<circle cx="${W[0]}" cy="${W[1]}" r="${dead?23:12}" fill="#53645f" stroke="#a8b8b1" stroke-width="3"/><circle cx="${W[0]}" cy="${W[1]}" r="4" fill="#e2e8f0"/>`);let angle=bench?v23Angle(S,E,W):v23Angle(H,K,F);return `<div style="flex:1 1 220px;min-width:0"><svg viewBox="0 0 320 250" role="img" aria-label="${bad?'NG例':'基本動作'}"><rect width="320" height="250" rx="12" fill="#101310"/><path d="M20 229H300" stroke="#64748b"/>${a.join('')}<text x="12" y="19" fill="${bad?'#fb927d':'#c5fa58'}" font-size="14">${bad?'NG例':'基本動作'}</text></svg>${v23Angles?`<small>${bench?'肘':'膝'}の図上角度：${angle}° ／ 股関節：${v23Angle(S,H,K)}°</small>`:''}</div>`};let note=bench?'お尻をベンチから浮かせない。':dead?'バーを身体から離しすぎない。':'足裏を安定させ、過度な前傾を避ける。';el.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px">${v12Mode!=='bad'?panel(false):''}${v12Mode!=='good'?panel(true):''}</div><p>${note}</p><small>破線は模式図上のバー中心の移動経路。角度は図上の参考値で、実測値・推奨角度ではありません。</small>`;if($('v10Seek'))$('v10Seek').value=(v10Time%(Math.PI*2))/(Math.PI*2)*100}
 
-function v10Draw(){let el=$('v10Canvas');if(!el)return;if(v23Big(exercise)&&v13View==='side'){v23Draw(exercise,el);return}let machine=v18Kind(exercise);if(machine){v18Draw(machine,el);return}let core=v17Kind(exercise);if(core){v17Draw(core,el);return}let power=v16Kind(exercise);if(power){v16Draw(power,el);return}let special=v15Kind(exercise);if(special){v15Draw(special,el);return}let k=v10Kind(exercise),t=(1-Math.cos(v10Time))/2, a=[];let L=(p,q,c='#dce5df',w=12)=>a.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`);let C=(p,r=12)=>a.push(`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#dce5df"/>`);let H=[155,135],S=[155,80],N=[155,58],K=[155,180],F=[155,225],E=[155,113],W=[155,145],K2=null,F2=null,red=v10Highlight?'#fb927d':'#dce5df',equip='#8493a3',mus='leg';
+// V29: 未登録種目向け動作系統別モデル群（名前パターンで将来の種目も拾う）
+function v29Kind(n){let rules=[
+['inclinePress',/スミス.*(インクライン|デクライン)プレス|インクライン.*チェストプレス/],
+['backExt',/バックエクステンション|ハイパーエクステンション/],
+['invRow',/インバーテッドロー|逆さロー/],
+['landmineRow',/ランドマインロー/],
+['pullover',/プルオーバー/],
+['scap',/スキャプラ|肩甲骨プル|肩甲骨ロー/],
+['nordic',/ノルディック|ハムストリングカール.*自重/],
+['pullthrough',/プルスルー/],
+['bandWalk',/バンドウォーク|モンスターウォーク|ラテラルバンド|バンドサイドステップ/],
+['tibialis',/ティビアリス|前脛骨筋/],
+['wallSit',/ウォールシット|空気椅子/],
+['rearRaise',/リアレイズ|リバースペック|リバースフライ|リアデルト/],
+['ohExt',/オーバーヘッドエクステンション|トライセプスエクステンション|フレンチプレス/],
+['uprightRow',/アップライトロー/],
+['skull',/スカルクラッシャー|ライイング.*エクステンション/],
+['wrist',/リストカール|手首カール/],
+['landminePress',/ランドマインプレス/],
+['ytw',/^[YTW]レイズ|Yレイズ|Tレイズ|Wレイズ|プローン.*レイズ/],
+['dragCurl',/ドラッグカール/],
+['mbSlam',/メディシンボール.*スラム|スラム/],
+['mbChest',/メディシンボール.*(チェストパス|パス|投げ)/],
+['clean',/クリーン(?!プル)/],
+['snatch',/スナッチ(?!プル)/],
+['jerk',/ジャーク/],
+['pushPress',/プッシュプレス/],
+['pull',/ハイプル|クリーンプル|スナッチプル|ジャンプシュラッグ/],
+['bound',/バウンディング|バウンド.*走|連続バウンド/],
+['abRoller',/アブローラー|腹筋ローラー|ロールアウト/],
+['rotation',/ロータリートーソー|ウッドチョップ|ロシアンツイスト|ケーブルリフト|回旋.*(ケーブル|マシン)|ツイスト/],
+['revCrunch',/リバースクランチ|ニータック|膝.*引きつけ/],
+['legRaise',/レッグレイズ|ニーレイズ|ハンギング/],
+['cableCrunch',/ケーブルクランチ|ロープクランチ/],
+['sideBend',/サイドベンド/],
+['hollow',/ホローホールド|ホローボディ/],
+['climber',/マウンテンクライマー/],
+['bear',/ベアクロール|四つ這い.*歩/],
+['carry',/キャリー|ファーマーズウォーク|ファーマーウォーク/],
+['plankVar',/プランクショルダータップ|リバースプランク|コペンハーゲン|サイドプランクリーチ|プランク.*タップ/],
+['deadbugBand',/デッドバグ.*バンド|バンド.*デッドバグ/],
+['birdRow',/バードドッグロー|バードドッグ.*ロー/],
+['pallofKneel',/片膝立ちパロフ|ニーリングパロフ/],
+['stretchHam',/ハムストリングストレッチ|立位.*前屈|もも裏ストレッチ/],
+['upperStretch',/肩ストレッチ|大胸筋ストレッチ|広背筋ストレッチ|上腕三頭筋ストレッチ|胸ストレッチ|背中ストレッチ/],
+['stretchAdductor',/内転筋ストレッチ|フロッグストレッチ|開脚ストレッチ/],
+['stretchGlute',/臀部ストレッチ|梨状筋ストレッチ|ピジョン|お尻ストレッチ/],
+['stretchCalf',/ふくらはぎストレッチ|ヒラメ筋ストレッチ|足底ストレッチ|下腿ストレッチ/],
+['stretchHipFlexor',/腸腰筋ストレッチ|股関節前面ストレッチ/],
+['stretchWrist',/手首ストレッチ|前腕.*ストレッチ/],
+['wgs',/ワールドグレイテスト/],
+['hip9090',/90\/90|ヒップローテーション|股関節回旋/],
+['catCow',/キャットカウ|キャット.*カウ/],
+['ankleRock',/アンクルロック|ロックバック|足首.*モビリティ/],
+['legSwing',/レッグスイング|脚振り/],
+['openBook',/オープンブック|スレッドザニードル|胸椎.*回旋ストレッチ/],
+['wallSlide',/ウォールスライド|壁スライド/],
+['circleArm',/肩甲骨回旋|アームサークル|腕回し|肩回し/],
+['neckStretch',/首.*ストレッチ|頸部ストレッチ/],
+['circleJoint',/足首回し|ヒップサークル|股関節回し|関節回し/],
+['stretchGen',/ストレッチ|モビリティ/],
+['plankVar',/プランク/],
+['rotation',/回旋/]
+];return rules.find(x=>x[1].test(n))?.[0]||null}
+function v29Draw(k,el){const t=(1-Math.cos(v10Time))/2,s=Math.sin(v10Time),c='#dce5df',far='#81918b',r=v10Highlight?'#fb927d':c,eq='#8493a3',lime='#c5fa58';
+let pre=[],mid=[],post=[],note='',mus='leg',hold=false,front=false,foot=true;
+const L=(p,q,col=c,w=12,arr=mid)=>arr.push(`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`);
+const M=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+const CL=x=>Math.max(0,Math.min(1,x)),SS=x=>{x=CL(x);return x*x*(3-2*x)};
+const plate=(p,rad=15)=>post.push(`<circle cx="${p[0]}" cy="${p[1]}" r="${rad}" fill="#232a26" stroke="${eq}" stroke-width="4"/><circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${eq}"/>`);
+const barH=p=>{L([p[0]-20,p[1]],[p[0]+20,p[1]],eq,6,post)};
+const db=p=>{post.push(`<rect x="${p[0]-4}" y="${p[1]-13}" width="8" height="26" rx="3" fill="${eq}"/><rect x="${p[0]-11}" y="${p[1]-9}" width="5" height="18" rx="2" fill="${eq}"/><rect x="${p[0]+6}" y="${p[1]-9}" width="5" height="18" rx="2" fill="${eq}"/>`)};
+const kb=p=>{post.push(`<circle cx="${p[0]}" cy="${p[1]+13}" r="11" fill="#232a26" stroke="${eq}" stroke-width="4"/><path d="M${p[0]-8} ${p[1]+6} Q${p[0]} ${p[1]-9} ${p[0]+8} ${p[1]+6}" fill="none" stroke="${eq}" stroke-width="4"/>`)};
+const ball=(p,rad=11)=>post.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rad}" fill="#eab308" stroke="#fff" stroke-width="2"/>`);
+const cable=(anchor,p)=>{L(anchor,p,'#94a3b8',3,post);L([anchor[0],Math.max(35,anchor[1]-35)],[anchor[0],225],eq,5,pre)};
+const bench=(x1,x2,y)=>{L([x1,y],[x2,y],eq,9,pre);L([x1+12,y],[x1+12,228],eq,5,pre);L([x2-12,y],[x2-12,228],eq,5,pre)};
+const wall=x=>L([x,35],[x,228],eq,6,pre);
+let H=[155,135],S=[155,80],N=[155,56],K=[162,180],F=[162,225],K2=[144,180],F2=[140,225],E=[158,112],W=[161,144],E2=null,W2=null;
+const n=exercise;
+if(k==='inclinePress'){mus='arm';let dec=/デクライン/.test(n);
+ if(dec){L([65,138],[205,188],eq,9,pre);L([80,145],[80,228],eq,5,pre);H=[118,152];S=[178,172];N=[203,179];K=[88,138];F=[72,112];K2=[96,146];F2=[82,122];W=[172,138-42*t];E=[152+8*t,150-22*t];note='頭が下がる姿勢で、バーを胸の下部へ下ろして押す'}
+ else{L([65,192],[200,132],eq,9,pre);L([82,186],[82,228],eq,5,pre);L([185,138],[185,228],eq,5,pre);H=[116,166];S=[168,140];N=[191,130];K=[94,194];F=[88,225];K2=[102,198];F2=[98,225];W=[172,112-42*t];E=[152+8*t,132-22*t];note='肩甲骨を寄せ、バーを胸の上部へ下ろして押す'}
+ L([W[0],38],[W[0],205],eq,3,pre);plate(W,16)}
+if(k==='backExt'){mus='back';L([118,152],[178,152],eq,10,pre);L([140,155],[140,228],eq,6,pre);L([58,196],[58,150],eq,6,pre);H=[152,148];K=[108,168];F=[62,188];K2=[112,178];F2=[66,200];S=[208-8*t,178-58*t];N=[S[0]+22,S[1]+6-14*t];E=[S[0]-16,S[1]+22];W=[S[0]-4,S[1]+34];note='股関節から体を起こし、腰を反らしすぎない'}
+if(k==='invRow'){mus='back';L([85,105],[245,105],eq,7,pre);L([95,105],[95,228],eq,5,pre);L([235,105],[235,228],eq,5,pre);let u=20*t;H=[148,170-u];S=[203,143-u];N=[226,136-u];K=[114,197-u*.4];F=[80,225];K2=[120,205-u*.4];F2=[88,225];W=[216,105];E=[198,128-u*.6];note='体を一直線に保ち、胸をバーへ引きつける'}
+if(k==='landmineRow'){mus='back';H=[140,140];S=[196,106];N=[218,98];K=[150,182];F=[148,225];K2=[132,182];F2=[126,225];W=[218-26*t,172-32*t];E=[206-8*t,140-12*t];L([278,222],W,eq,6,post);plate(W,14);note='背中を安定させ、肘を後ろへ引く'}
+if(k==='pullover'){mus='back';
+ if(/ケーブル/.test(n)){H=[138,140];S=[192,106];N=[214,98];K=[148,182];F=[146,225];K2=[130,182];F2=[124,225];let a=-0.9+1.15*t;W=[S[0]+64*Math.cos(a),S[1]+64*Math.sin(a)+18];E=M(S,W,.55);cable([292,52],W);note='肘を軽く曲げたまま、腕を弧を描いて下ろす'}
+ else{bench(65,225,176);H=[112,163];S=[180,163];N=[205,163];K=[82,192];F=[80,225];K2=[92,196];F2=[92,225];let a=-0.12-1.35*t;W=[S[0]+62*Math.cos(a),S[1]+62*Math.sin(a)];E=M(S,W,.55);db(W);note='肋骨を締め、頭の後ろから胸の上へ弧を描く'}}
+if(k==='scap'){mus='back';
+ if(/ロー/.test(n)){H=[140,140];S=[196,106];N=[218,98];K=[150,182];F=[148,225];K2=[132,182];F2=[126,225];W=[212,168-20*t];E=[204,138-8*t];db(W);note='腕ではなく肩甲骨を寄せて小さく引く'}
+ else{L([110,42],[250,42],eq,7,pre);let u=13*t;S=[178,102-u];H=[174,157-u];N=[180,80-u];K=[172,197-u];F=[170,230-u];K2=[162,197-u];F2=[158,230-u];W=[186,42];E=[183,72-u*.5];foot=false;note='肘を伸ばしたまま肩甲骨を下げて体を持ち上げる'}}
+if(k==='nordic'){mus='leg';L([105,224],[200,224],eq,8,pre);L([100,224],[100,196],eq,7,pre);K=[158,216];F=[108,220];K2=[150,222];F2=[104,226];let a=t*1.02;H=[158+56*Math.sin(a),216-56*Math.cos(a)];S=[H[0]+54*Math.sin(a),H[1]-54*Math.cos(a)];N=[S[0]+22*Math.sin(a),S[1]-22*Math.cos(a)];E=[S[0]+16,S[1]+24];W=M(E,[248,220],SS((t-.55)/.45));note='膝から頭まで一直線を保ち、ゆっくり倒れる'}
+if(k==='pullthrough'){mus='leg';H=M([132,142],[142,136],t);S=M([192,108],[144,82],t);N=M([214,100],[146,58],t);K=[150,182];F=[148,225];K2=[132,182];F2=[126,225];W=M([190,178],[168,150],t);E=M(S,W,.55);cable([292,214],W);note='お尻を後ろへ引き、股関節を伸ばして立つ'}
+if(k==='bandWalk'){mus='leg';
+ if(/モンスター/.test(n)){let z=s;H=[158,138];S=[166,84];N=[168,60];K=[172+26*z,180];F=[178+40*z,225-14*Math.max(0,z)];K2=[146-26*z,180];F2=[140-40*z,225-14*Math.max(0,-z)];E=[140,112];W=[168,132];L(K,K2,lime,5,post);note='膝のバンドを張ったまま斜め前へ歩く'}
+ else{front=true;let sp=42+20*t;H=[160,135];S=[160,82];N=[160,57];K=[160+sp,178];F=[160+sp+6,225];K2=[160-sp,178];F2=[160-sp-6,225];E=[188,112];W=[172,140];E2=[132,112];W2=[148,140];L(K,K2,lime,5,post);note='つま先を前に向け、膝を開いたまま横へ歩く'}}
+if(k==='tibialis'){mus='leg';wall(98);H=[140,138];S=[128,84];N=[124,60];K=[166,182];F=[176,225];K2=[156,184];F2=[162,225];L(F,[200,225-17*t],r,9,post);L(F2,[184,225-10*t],far,8,post);note='壁に寄りかかり、つま先をすねへ引き上げる'}
+if(k==='wallSit'){mus='leg';hold=true;wall(106);let b=2*Math.sin(v10Time*2);S=[120,96+b];H=[120,150+b];N=[118,72+b];K=[178,150+b];F=[178,225];K2=[170,158+b];F2=[168,225];E=[150,128+b];W=[172,146+b];note='背中を壁につけ、膝90度付近で保持する'}
+if(k==='rearRaise'){mus='arm';front=true;
+ if(/ペックデック/.test(n)){bench(128,192,158);H=[160,146];S=[160,92];N=[160,67];K=[182,172];F=[184,225];K2=[138,172];F2=[136,225];W=[186+52*t,104-4*t];E=[176+34*t,104];W2=[134-52*t,104-4*t];E2=[144-34*t,104];L([240,60],[240,225],eq,5,pre);L([80,60],[80,225],eq,5,pre);note='肘を軽く曲げ、腕を横へ開いて肩の後ろを使う'}
+ else{H=[160,138];S=[160,86];N=[160,61];K=[176,182];F=[178,225];K2=[144,182];F2=[142,225];W=[196+38*t,150-46*t];E=[182+24*t,118-24*t];W2=[124-38*t,150-46*t];E2=[138-24*t,118-24*t];db(W);db(W2);note='上体を軽く倒し、腕を横後ろへ上げる'}}
+if(k==='ohExt'){mus='arm';E=[178,64];W=[148+32*t,82-52*t];db(W);note='肘の位置を固定し、前腕だけを伸ばす'}
+if(k==='uprightRow'){mus='arm';W=[174,152-58*t];E=[184+30*t,136-24*t];barH(W);note='肘を高く保ち、バーを体の近くで引き上げる'}
+if(k==='skull'){mus='arm';bench(65,225,176);H=[112,163];S=[178,163];N=[203,163];K=[82,192];F=[80,225];K2=[92,196];F2=[92,225];E=[174,116];let a=1.25*(1-t);W=[E[0]+44*Math.sin(a),E[1]-44*Math.cos(a)];barH(W);note='肘を固定し、額の方向へ下ろして伸ばす'}
+if(k==='wrist'){mus='arm';bench(148,245,152);H=[118,148];S=[118,94];N=[118,69];K=[158,156];F=[158,222];K2=[140,160];F2=[136,222];E=[152,140];W=[214,143];let rev=/リバース/.test(n),a=rev?(-0.55+1.15*t):(0.55-1.2*t),P=[W[0]+24*Math.cos(a),W[1]+24*Math.sin(a)];L(W,P,r,9,post);db(P);note=rev?'手の甲側を上にして手首を反らす':'前腕を固定し、手首を巻き上げる'}
+if(k==='landminePress'){mus='arm';let kneel=/片膝/.test(n);
+ if(kneel){H=[152,152];S=[154,98];N=[154,73];K=[186,176];F=[188,225];K2=[128,206];F2=[96,220]}
+ W=M([172,98],[216,54],t);E=M([166,128],[196,86],t);L([52,222],W,eq,6,post);plate(W,14);note='体幹を固め、バーを斜め前上へ押し出す'}
+if(k==='ytw'){mus='back';L([60,196],[205,122],eq,9,pre);L([78,188],[78,228],eq,5,pre);H=[108,152];S=[172,126];N=[195,118];K=[72,184];F=[56,218];K2=[82,190];F2=[68,224];
+ let tgt=/^Y/.test(n)?[232,66]:/^T/.test(n)?[240,118]:[218,92];W=M([184,172],tgt,t);E=M([178,148],M(S,tgt,.55),t);db(W);note='肩甲骨を寄せ、腕で文字の形を作る'}
+if(k==='dragCurl'){mus='arm';E=[158-24*t,114+10*t];W=[174-12*t,154-50*t];barH(W);note='肘を後ろへ引き、バーを体に沿って上げる'}
+if(k==='clean'||k==='snatch'||k==='pull'){mus='leg';let one=/ダンベル|ケトルベル/.test(n);
+ let pullU=SS(t/.62),catchU=SS((t-.62)/.38);
+ H=M([128,144],[152,136],pullU);if(k!=='pull')H[1]+=16*catchU;S=M([188,108],[156,82],pullU);if(k!=='pull')S[1]+=14*catchU;N=[S[0]+8,S[1]-24];
+ K=M([150,184],[164,182],pullU);F=[158,225];K2=[134,184];F2=[138,225];
+ let topY=k==='snatch'?40:k==='clean'?94:116;
+ W=[192-16*pullU-4*catchU,206-(206-(topY+34))*pullU-34*catchU];
+ E=k==='clean'?M(M(S,W,.5),[196,108],catchU):M(S,W,.5);
+ if(one){E2=[140,112];W2=[142,146];if(/ケトルベル/.test(n))kb(W);else db(W)}
+ else{L([W[0]-24,W[1]],[W[0]+24,W[1]],eq,6,post);plate(W,16)}
+ note=k==='clean'?'床を押してバーを引き上げ、肩で受ける':k==='snatch'?'一気に頭上まで引き上げて受ける':'股関節を伸ばし、肘を高く引く'}
+if(k==='jerk'||k==='pushPress'){mus='arm';let dip=t<.35?15*(t/.35):15*(1-SS((t-.35)/.65)),u=SS((t-.35)/.65);
+ H=[155,137+dip];S=[155,83+dip];N=[155,59+dip];W=[176,96+dip-58*u];E=M([168,124+dip],[172,66],u);
+ if(k==='jerk'&&/スプリット/.test(n)){let sp=SS((t-.5)/.5);K=[176+22*sp,182];F=[196+34*sp,225];K2=[140-20*sp,186];F2=[122-34*sp,225]}
+ if(/ダンベル/.test(n))db(W);else{L([W[0]-24,W[1]],[W[0]+24,W[1]],eq,6,post);plate(W,15)}
+ note=k==='jerk'?'脚の力でバーを押し上げ、頭上で受ける':'軽く沈んで脚の力も使って押し上げる'}
+if(k==='mbChest'){mus='arm';let rel=SS((t-.42)/.58);W=M([192,108],[232,100],SS(t/.42));E=M([168,122],[206,112],SS(t/.42));
+ let bp=rel>0?[232+58*rel,100-26*Math.sin(rel*Math.PI)+18*rel]:[196,104];ball(bp,12);note='胸の前から素早く押し出して投げる'}
+if(k==='mbSlam'){mus='core';let u=SS(t);H=M([152,136],[134,144],u);S=M([154,82],[196,112],u);N=[S[0]+6,S[1]-24];K=[162,182];F=[162,225];
+ W=M([172,38],[238,196],u);E=M([168,66],[216,152],u);ball([W[0]+8,W[1]+4],12);note='頭上から体幹を使って床へ叩きつける'}
+if(k==='bound'){mus='leg';let p=v10Time/(2*Math.PI),air=Math.abs(Math.sin(p*Math.PI*2)),x=58+204*p,z=Math.sin(p*Math.PI*2);
+ H=[x,132-30*air];S=[x+10,80-30*air];N=[x+14,56-30*air];K=[x+30*z,178-26*air];F=[x+48*z,224-34*air];K2=[x-30*z,178-26*air];F2=[x-48*z,224-34*air];
+ E=[x-24*z,110-30*air];W=[x-40*z,140-30*air];foot=false;L([40,229],[290,229],eq,2,pre);note='片脚ずつ大きく跳び、着地を安定させる'}
+if(k==='abRoller'){mus='core';K=[122,218];F=[88,222];K2=[114,224];F2=[82,228];H=M([128,162],[140,168],t);S=M([152,112],[214,148],t);N=[S[0]+22,S[1]-8];W=M([188,216],[268,216],t);E=M(S,W,.55);
+ post.push(`<circle cx="${W[0]}" cy="${W[1]}" r="13" fill="#232a26" stroke="${lime}" stroke-width="4"/>`);note='腰を反らさず、届く範囲まで転がす'}
+if(k==='rotation'){mus='core';
+ if(/ロシアン/.test(n)){front=true;H=[160,168];S=[160,112];N=[160,87];K=[196,168];F=[228,196];K2=[124,168];F2=[92,196];W=[160+58*s,140];E=[160+34*s,128];ball(W,11);note='胸を張り、体幹を回して左右へ運ぶ'}
+ else if(/ロータリー/.test(n)){front=true;bench(122,198,162);H=[160,150];S=[160+16*s,96];N=[160+20*s,71];K=[184,176];F=[186,225];K2=[136,176];F2=[134,225];W=[160+62*s,112];E=[160+38*s,112];L([W[0],70],[W[0],160],eq,6,post);note='骨盤を固定し、胸から回旋する'}
+ else if(/リフト/.test(n)){W=M([224,188],[148,66],t);E=M([196,150],[162,102],t);S=M([162,86],[148,80],t);N=[S[0],S[1]-24];cable([292,216],W);note='低い位置から斜め上へ、体幹で持ち上げる'}
+ else{W=M([238,66],[148,172],t);E=M([210,96],[164,140],t);S=M([150,80],[164,92],t);N=[S[0],S[1]-24];cable([292,44],W);note='腕だけでなく体幹を回して斜め下へ引く'}}
+if(k==='revCrunch'){mus='core';
+ if(/ベンチ/.test(n)){bench(78,205,158);H=[150,146];S=[150,92];N=[150,67];K=M([196,150],[178,116],t);F=M([200,206],[150,150],t);K2=M([186,158],[168,126],t);F2=M([188,212],[142,162],t);E=[128,116];W=[104,150];note='膝を胸へ引きつけ、腰を丸める'}
+ else{H=[122,206];S=[192,206];N=[217,206];K=M([84,164],[116,148],t);F=M([58,206],[96,174],t);K2=M([92,172],[122,158],t);F2=M([68,214],[104,186],t);E=[214,220];W=[244,220];note='反動を使わず、骨盤を持ち上げる'}}
+if(k==='legRaise'){mus='core';
+ if(/ハンギング/.test(n)){L([105,40],[245,40],eq,7,pre);W=[182,40];E=[180,74];S=[176,98];N=[182,76];H=[172,152];let knee=/ニー/.test(n);
+  if(knee){K=M([170,196],[196,168],t);F=M([168,232],[164,206],t);K2=M([160,196],[186,174],t);F2=M([158,232],[154,212],t)}
+  else{let a=t*1.35;K=[172+44*Math.sin(a),152+44*Math.cos(a)];F=[172+88*Math.sin(a),152+88*Math.cos(a)];K2=[164+44*Math.sin(a),152+44*Math.cos(a)];F2=[164+88*Math.sin(a),152+88*Math.cos(a)]}
+  foot=false;note='反動を抑え、骨盤を丸めながら脚を上げる'}
+ else{H=[122,206];S=[192,206];N=[217,206];let a=t*1.3;K=[122-44*Math.cos(a),206-44*Math.sin(a)];F=[122-88*Math.cos(a),206-88*Math.sin(a)];K2=[122-44*Math.cos(a),214-44*Math.sin(a)];F2=[122-88*Math.cos(a),214-88*Math.sin(a)];E=[214,220];W=[244,220];note='腰を床につけ、脚をゆっくり上げ下げする'}}
+if(k==='cableCrunch'){mus='core';K=[150,216];F=[112,222];K2=[142,222];F2=[106,228];H=M([152,164],[150,170],t);S=M([158,110],[196,140],t);N=[S[0]+20,S[1]-10];W=[S[0]+16,S[1]+8];E=[S[0]-8,S[1]+26];cable([292,48],W);note='股関節ではなく背骨を丸めて引く'}
+if(k==='sideBend'){mus='core';front=true;S=[160+30*t,82+10*t];N=[160+40*t,57+12*t];E=[196+16*t,116];W=[202+12*t,150];E2=[132,104];W2=[160+34*t,62];db(W);note='骨盤を固定し、体を横へ倒して戻す'}
+if(k==='hollow'){mus='core';hold=true;let b=2*Math.sin(v10Time*2);H=[152,196+b];S=[214,182+b];N=[238,174+b];K=[102,176+b];F=[48,158+b];K2=[106,186+b];F2=[54,170+b];E=[232,164+b];W=[258,146+b];foot=false;note='腰を床に近づけ、浅い弓形で保持する'}
+if(k==='climber'){mus='core';H=[116,176];S=[206,140];N=[229,128];W=[208,224];E=[206,182];let z=s;
+ K=[118+44*Math.max(0,z),188-16*Math.max(0,z)];F=[86+66*Math.max(0,z),224-30*Math.max(0,z)];
+ K2=[118+44*Math.max(0,-z),196-16*Math.max(0,-z)];F2=[86+66*Math.max(0,-z),224-30*Math.max(0,-z)];
+ note='腰の高さを保ち、膝を交互に引きつける'}
+if(k==='bear'){mus='core';let z=s,x=6*z;H=[118+x,146];S=[196+x,142];N=[220+x,136];
+ K=[122+18*z,190];F=[104+30*z,222-12*Math.max(0,z)];K2=[128-18*z,196];F2=[112-30*z,222-12*Math.max(0,-z)];
+ E=[196+x-16*z,184];W=[196+x-26*z,222-12*Math.max(0,-z)];note='膝を浮かせ、対角の手脚で進む'}
+if(k==='carry'){mus='core';let z=s;H=[156,134];S=[156,80];N=[156,55];
+ K=[162+24*z,180];F=[164+38*z,224-12*Math.max(0,z)];K2=[146-24*z,180];F2=[142-38*z,224-12*Math.max(0,-z)];
+ if(/オーバーヘッド/.test(n)){E=[178,58];W=[180,26];db(W);if(!/片手/.test(n)){E2=[136,58];W2=[134,26];db(W2)}}
+ else if(/フロントラック/.test(n)){E=[182,118];W=[176,92];db(W);E2=[140,118];W2=[146,92];db(W2)}
+ else if(/スーツケース/.test(n)){E=[182,112];W=[186,148];db(W);E2=[132,112];W2=[128,146]}
+ else{E=[182,112];W=[186,148];db(W);E2=[132,112];W2=[128,148];db(W2)}
+ note='体幹を固め、姿勢を崩さず歩く'}
+if(k==='plankVar'){mus='core';
+ if(/リバース/.test(n)){hold=true;H=[150,178];S=[212,168];N=[236,162];K=[96,196];F=[48,220];K2=[100,204];F2=[54,226];E=[218,196];W=[244,220];note='かかとと肘で支え、体を一直線に保つ'}
+ else if(/コペンハーゲン/.test(n)){hold=true;bench(52,132,168);H=[168,160];S=[232,138];N=[256,132];K=[112,166];F=[66,164];K2=[128,196];F2=[84,220];E=[232,178];W=[232,220];note='上の脚で支え、内ももと体幹を保つ'}
+ else if(/サイドプランクリーチ/.test(n)){H=[146,166];S=[214,140];N=[238,132];K=[98,188];F=[46,212];K2=[104,196];F2=[54,220];E=[214,180];W=[214,220];E2=M([196,112],[168,168],t);W2=M([176,72],[140,196],t);note='体幹を保ち、上の腕を体の下へ通す'}
+ else{H=[116,176];S=[206,140];N=[229,134];K=[80,198];F=[46,224];K2=[86,198];F2=[54,228];E=[206,182];W=[208,224];let z=s>0?1:0;E2=M([190,168],[204,140],z);W2=M([192,220],[196,128],z);note='腰を揺らさず、肩を交互に触る'}}
+if(k==='deadbugBand'){mus='core';H=[122,206];S=[192,206];N=[217,206];
+ K=M([122,158],[84,168],t);F=M([80,158],[44,196],t);K2=[122,158];F2=[80,158];
+ E=M([192,158],[232,176],t);W=M([192,116],[272,150],t);E2=[186,158];W2=[186,116];
+ L(W,[292,60],lime,4,post);note='バンドに抵抗しながら対角の手脚を伸ばす'}
+if(k==='birdRow'){mus='core';H=[116,146];S=[186,144];N=[210,137];K=[116,192];F=[78,222];K2=M([112,190],[70,158],t);F2=M([76,220],[28,146],t);
+ E=[186,186];W=[186,222];E2=M([196,182],[214,158],t);W2=M([200,218],[196,178],t);db(W2);note='骨盤を水平に保ち、反対の手で引く'}
+if(k==='pallofKneel'){mus='core';H=[150,150];S=[152,96];N=[152,71];K=[184,176];F=[186,225];K2=[126,206];F2=[94,220];
+ W=M([176,112],[240,112],t);E=M([168,122],[206,118],t);cable([292,112],W);note='片膝立ちで回旋に抵抗し、腕を伸ばす'}
+if(k==='stretchHam'){mus='leg';H=[142,140];S=M([150,86],[196,118],t);N=[S[0]+16,S[1]-20];K=[188,182];F=[220,225];K2=[136,182];F2=[130,225];
+ E=M([166,116],[204,156],t);W=M([172,148],[214,188],t);L(F,[238,225],c,8,post);note='背中を丸めすぎず、もも裏を伸ばす'}
+if(k==='upperStretch'){mus='arm';
+ if(/大胸筋|胸/.test(n)){wall(262);S=M([168,82],[152,84],t);N=[S[0],S[1]-25];H=[160,136];E=[222,88];W=[260,84];E2=[136,112];W2=[132,146];note='壁に腕をつけ、体を反対へ回して胸を開く'}
+ else if(/広背筋|背中/.test(n)){S=[152+14*t,84];N=[152+20*t,58];H=[152,136];E=[176+10*t,52];W=[196+16*t,24];E2=[128,112];W2=[124,146];note='腕を頭上へ伸ばし、体を横へ倒す'}
+ else if(/上腕三頭筋/.test(n)){E=[176,58];W=[150,84];E2=[140,66];W2=[168,52];note='肘を頭の横に置き、反対の手で軽く引く'}
+ else{E=[196,96];W=[138,92];E2=[150,118];W2=[196,100];note='腕を胸の前へ横切り、反対の手で引き寄せる'}}
+if(k==='stretchAdductor'){mus='leg';
+ if(/フロッグ/.test(n)){H=M([140,150],[118,162],t);S=[202,140];N=[226,134];K=[104,196];F=[62,216];K2=[150,208];F2=[104,228];E=[202,182];W=[204,220];note='膝を広げ、お尻を後ろへ引いて内ももを伸ばす'}
+ else{front=true;let u=t;H=[160+34*u,142+14*u];S=[160+34*u,88+14*u];N=[160+34*u,63+14*u];K=[216,182];F=[238,225];K2=[104,182];F2=[82,225];E=[188+30*u,118+14*u];W=[196+30*u,150+14*u];E2=[132+30*u,118+14*u];W2=[126+30*u,150+14*u];note='片側へ体重を移し、伸ばす側の内ももを感じる'}}
+if(k==='stretchGlute'){mus='leg';
+ if(/ピジョン/.test(n)){H=M([150,168],[150,178],t);S=M([162,112],[196,140],t);N=[S[0]+14,S[1]-20];K=[196,196];F=[158,220];K2=[96,196];F2=[44,220];E=M([182,140],[222,182],t);W=M([196,172],[238,216],t);note='前脚のすねを置き、お尻を伸ばす'}
+ else{H=[126,206];S=[196,206];N=[221,206];K=M([96,168],[128,158],t);F=M([70,196],[104,190],t);K2=[92,182];F2=[58,214];E=M([196,190],[150,176],t);W=M([230,210],[126,168],t);note='膝を反対の肩へ引き寄せ、お尻を伸ばす'}}
+if(k==='stretchCalf'){mus='leg';wall(268);
+ if(/足底/.test(n)){K=[150,208];F=[112,224];K2=[142,216];F2=[104,228];H=[152,158];S=[156,104];N=[156,79];E=[188,136];W=[216,168];L([216,224],[216,182],eq,6,pre);L(F,[96,204],r,9,post);note='つま先を反らし、足裏を伸ばす'}
+ else{let bent=/ヒラメ/.test(n);H=M([150,138],[176,140],t);S=M([152,84],[180,86],t);N=[S[0],S[1]-25];K=[196,182];F=[214,225];K2=bent?[150,188]:[128,184];F2=[104,225];E=[214,104];W=[266,100];L(F2,[86,225],r,8,post);note=bent?'後ろ膝を曲げ、かかとを床につける':'後ろ脚を伸ばし、かかとを床につける'}}
+if(k==='stretchHipFlexor'){mus='leg';H=M([142,152],[158,150],t);S=M([142,98],[158,94],t);N=[S[0],S[1]-25];K=[198,168];F=[200,225];K2=[112,208];F2=[78,218];E=[176,66];W=[182,32];note='骨盤を軽く後傾させ、後ろ脚の付け根を伸ばす'}
+if(k==='stretchWrist'){mus='arm';E=[188,96];W=[228,92];let up=/屈筋/.test(n)?1:-1,P=[W[0]+24,W[1]+up*(8+14*t)];L(W,P,r,9,post);E2=[176,122];W2=P;note='腕を伸ばし、手首を痛みのない範囲で反らす'}
+if(k==='wgs'){mus='leg';H=[142,146];S=M([158,96],[176,104],t);N=[S[0]+10,S[1]-24];K=[198,168];F=[216,225];K2=[104,186];F2=[62,222];
+ E=M([186,130],[214,84],t);W=M([202,168],[238,48],t);E2=[176,140];W2=[206,214];note='ランジ姿勢から胸を開き、腕を天井へ伸ばす'}
+if(k==='hip9090'){mus='leg';front=true;H=[160,188];S=[160,128];N=[160,103];let z=s;
+ K=[160+62,196+8*z];F=[160+26,224+4*z];K2=[160-62,196-8*z];F2=[160-26,224-4*z];
+ E=[196,156];W=[224,212];E2=[124,156];W2=[96,212];note='両膝90度を保ち、左右へ倒し替える'}
+if(k==='catCow'){mus='core';let z=s;H=[116,146-8*z];S=[192,142-10*z];N=[216,142-18*z];K=[116,192];F=[80,222];K2=[124,196];F2=[90,224];E=[192,184];W=[194,220];
+ post.push(`<path d="M${H[0]} ${H[1]} Q154 ${118-26*z} ${S[0]} ${S[1]}" fill="none" stroke="${r}" stroke-width="10" stroke-linecap="round"/>`);note='背中を丸める・反らすをゆっくり繰り返す'}
+if(k==='ankleRock'){mus='leg';
+ if(/ロックバック/.test(n)){H=M([132,146],[96,168],t);S=M([196,142],[176,150],t);N=[S[0]+22,S[1]-6];K=[128,196];F=[86,220];K2=[138,202];F2=[98,226];E=[198,184];W=[210,220];note='四つ這いでお尻をかかとへ近づける'}
+ else{H=M([140,150],[156,150],t);S=M([140,96],[156,96],t);N=[S[0],S[1]-25];K=[192+16*t,176];F=[196,225];K2=[112,208];F2=[80,218];E=[180,120];W=[204,146];L(F,[220,225],c,8,post);note='かかとをつけたまま膝を前へ動かす'}}
+if(k==='legSwing'){mus='leg';wall(258);let z=s;H=[156,136];S=[156,82];N=[156,57];K=[162+34*z,180-8*Math.abs(z)];F=[164+62*z,222-30*Math.max(0,z)];K2=[146,182];F2=[142,225];E=[196,96];W=[256,92];note='体幹を安定させ、脚を前後に振る'}
+if(k==='openBook'){mus='core';
+ if(/スレッド/.test(n)){H=[116,146];S=[192,142];N=[216,136];K=[116,192];F=[80,222];K2=[124,196];F2=[90,224];E=M([196,184],[168,206],t);W=M([198,220],[118,224],t);note='腕を反対側へ通し、胸を回す'}
+ else{H=[132,192];S=[196,188];N=[220,184];K=[150,168];F=[104,196];K2=[156,178];F2=[112,208];E=M([196,150],[168,128],t);W=M([238,150],[120,116],t);note='骨盤を固定し、胸を開いて腕を反対へ倒す'}}
+if(k==='wallSlide'){mus='arm';front=true;wall(96);wall(224);H=[160,138];S=[160,84];N=[160,59];K=[176,182];F=[178,225];K2=[144,182];F2=[142,225];
+ E=[196+8*t,96-30*t];W=[188+26*t,66-34*t];E2=[124-8*t,96-30*t];W2=[132-26*t,66-34*t];note='背中と腕を壁につけ、腕を上下に滑らせる'}
+if(k==='circleArm'){mus='arm';front=true;
+ if(/アームサークル|腕回し/.test(n)){let a=v10Time;E=[196+22*Math.cos(a),96+22*Math.sin(a)];W=[232+30*Math.cos(a),96+30*Math.sin(a)];E2=[124-22*Math.cos(a),96+22*Math.sin(a)];W2=[88-30*Math.cos(a),96+30*Math.sin(a)];note='腕を大きくゆっくり回す'}
+ else{let a=v10Time;S=[160,84+4*Math.sin(a)];E=[190,116+6*Math.sin(a)];W=[194,150+6*Math.sin(a)];E2=[130,116-6*Math.sin(a)];W2=[126,150-6*Math.sin(a)];note='肩甲骨を大きく回す'}}
+if(k==='neckStretch'){mus='core';front=true;let u=t;S=[160,88];N=[160+22*u,60];H=[160,140];K=[176,184];F=[178,225];K2=[144,184];F2=[142,225];
+ E=[196,84];W=[178+16*u,48];E2=[128,116];W2=[124,150];note='頭を横へ倒し、手で軽く補助する'}
+if(k==='circleJoint'){mus='leg';
+ if(/ヒップ|股関節/.test(n)){front=true;let a=v10Time;H=[160+16*Math.cos(a),136+6*Math.sin(a)];S=[160,84];N=[160,59];K=[178,182];F=[180,225];K2=[142,182];F2=[140,225];E=[196,120];W=[176,140];E2=[124,120];W2=[144,140];note='骨盤で大きな円を描く'}
+ else{bench(96,190,158);H=[132,146];S=[132,92];N=[132,67];K=[176,156];F=[206,196];K2=[158,164];F2=[160,222];E=[158,118];W=[150,148];
+  let a=v10Time,P=[F[0]+16+12*Math.cos(a),F[1]+12*Math.sin(a)];L(F,P,r,8,post);note='足首でゆっくり円を描く'}}
+if(k==='stretchGen'){mus='core';S=[152+16*t,84];N=[152+22*t,58];H=[152,136];E=[178+12*t,52];W=[200+18*t,24];E2=[128,112];W2=[124,146];note='痛みのない範囲でゆっくり伸ばす'}
+// 描画（遠い側→近い側）
+L(H,K2,far,14);L(K2,F2,far,10);if(foot)L(F2,[F2[0]+11,F2[1]],far,8);
+if(E2){L(S,E2,far,12);L(E2,W2,far,9)}
+L(H,K,mus==='leg'?r:c,18);L(K,F,mus==='leg'?r:c,12);if(foot)L(F,[F[0]+12,F[1]],c,8);
+L(H,S,(mus==='core'||mus==='back')?r:c,23);
+L(S,E,mus==='arm'||mus==='back'?r:c,13);L(E,W,mus==='arm'?r:c,10);
+mid.push(`<circle cx="${N[0].toFixed(1)}" cy="${N[1].toFixed(1)}" r="14" fill="${c}"/>`);
+let phase=hold?'保持姿勢':t<.25?'準備':t>.75?'終点':'移動';
+el.innerHTML=`<svg viewBox="0 0 320 250" role="img" aria-label="動作模式図"><rect width="320" height="250" rx="12" fill="#101310"/><path d="M15 229H305" stroke="#64748b"/>${pre.join('')}${mid.join('')}${post.join('')}<text x="12" y="19" fill="#c5fa58" font-size="13">${phase} · ${front?'正面':'側面'}・概略</text></svg><p>${note}</p><small>赤：主な動作・伸張部位の目安。痛みのない範囲で行う。専用NG比較・視点切替は未登録。</small>`;
+if($('v10Seek'))$('v10Seek').value=v10Time/(Math.PI*2)*100}
+function v10Draw(){let el=$('v10Canvas');if(!el)return;if(v23Big(exercise)&&v13View==='side'){v23Draw(exercise,el);return}let machine=v18Kind(exercise);if(machine){v18Draw(machine,el);return}let core=v17Kind(exercise);if(core){v17Draw(core,el);return}let power=v16Kind(exercise);if(power){v16Draw(power,el);return}let special=v15Kind(exercise);if(special){v15Draw(special,el);return}let extra=v29Kind(exercise);if(extra&&!v10Kind(exercise)){v29Draw(extra,el);return}let k=v10Kind(exercise),t=(1-Math.cos(v10Time))/2, a=[];let L=(p,q,c='#dce5df',w=12)=>a.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`);let C=(p,r=12)=>a.push(`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#dce5df"/>`);let H=[155,135],S=[155,80],N=[155,58],K=[155,180],F=[155,225],E=[155,113],W=[155,145],K2=null,F2=null,red=v10Highlight?'#fb927d':'#dce5df',equip='#8493a3',mus='leg';
 if(k==='squat'||k==='jump'){let j=k==='jump'?Math.max(0,Math.sin(v10Time))*32:0;H=[155-32*t,135+38*t-j];S=[155-7*t,80+38*t-j];N=[S[0],S[1]-23];K=[155+30*t,180+10*t-j];F=[155,225-j];E=[S[0]+30,S[1]+18];W=[S[0]+42,S[1]-5]}
 if(k==='hinge'||k==='row'){let z=k==='row'?.8:t;H=[155-32*z,135+5*z];S=[155+36*z,80+40*z];N=[S[0]+12*z,S[1]-23+15*z];K=[155+5*z,180];E=[S[0]-(k==='row'?25*t:0),S[1]+32];W=[S[0],S[1]+64-(k==='row'?38*t:0)];L([W[0]-17,W[1]],[W[0]+17,W[1]],equip,7);mus=k==='row'?'arm':'leg'}
 if(k==='lunge'){H=[155,135+32*t];S=[155,80+32*t];N=[155,58+32*t];K=[200,180+8*t];F=[210,225];K2=[112,180+35*t];F2=[92,225];E=[155,113+32*t];W=[155,145+32*t]}
